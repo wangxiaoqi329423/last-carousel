@@ -1,0 +1,6 @@
+*.sunday binary
+*.starmesh binary
+*.bytes binary
+*.jpg binary
+*.ttf binary
+*.cmd text eol=crlf

@@ -1,0 +1,61 @@
+#pragma kernel Sprint
+#pragma kernel Blend WITH_WALK
+#pragma target 5.0
+
+StructuredBuffer<float3> Frames;
+RWByteAddressBuffer Output;
+uint4 Layout;
+uint4 Samples;
+float Fraction;
+#ifdef WITH_WALK
+struct BodyPoint
+{
+    float4 position;
+    float4 normal;
+    uint4 joints;
+    float4 weights;
+    float4 blink,smile;
+};
+StructuredBuffer<BodyPoint> Body;
+float4x4 Pose[17];
+float Mix;
+float4 Expression;
+#endif
+
+// Uniformly spaced samples, with tangents from the adjacent frames.
+float3 Curve(uint i)
+{
+    float3 a=Frames[i+Samples.x];
+    float3 b=Frames[i+Samples.y];
+    float3 c=Frames[i+Samples.z];
+    float3 d=Frames[i+Samples.w];
+    float t=Fraction;
+    return b+.5*t*((c-a)+t*((2*a-5*b+4*c-d)+t*(3*(b-c)+d-a)));
+}
+
+[numthreads(128,1,1)]
+#ifdef WITH_WALK
+void Blend(uint i:SV_DispatchThreadID)
+#else
+void Sprint(uint i:SV_DispatchThreadID)
+#endif
+{
+    if(i>=Layout.w)return;
+    #ifdef WITH_WALK
+    BodyPoint v=Body[i];
+    float4x4 bone=Pose[v.joints.x]*v.weights.x + Pose[v.joints.y]*v.weights.y
+                 +Pose[v.joints.z]*v.weights.z + Pose[v.joints.w]*v.weights.w;
+    float3 p=mul(bone,v.position + v.blink*Expression.x + v.smile*Expression.y).xyz;
+    float3 n=mul(bone,v.normal).xyz;
+    [branch] if(Mix>0)
+    {
+        p=lerp(p,Curve(i),Mix);
+        n=lerp(n,Curve(i+Layout.w),Mix);
+    }
+    #else
+    float3 p=Curve(i);
+    float3 n=Curve(i+Layout.w);
+    #endif
+    Output.Store3(i*Layout.x+Layout.y,asuint(p));
+    Output.Store3(i*Layout.x+Layout.z,asuint(normalize(n)));
+}

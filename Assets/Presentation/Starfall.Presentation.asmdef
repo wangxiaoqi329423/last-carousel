@@ -1,0 +1,9 @@
+{
+    "name": "Starfall.Presentation",
+    "rootNamespace": "Starfall",
+    "references": [
+        "Starfall.Simulation",
+        "Starfall.Core"
+    ],
+    "noEngineReferences": false
+}
