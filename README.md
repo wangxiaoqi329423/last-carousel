@@ -8,7 +8,9 @@
 
 这是一款 3D 游戏设计课程作品。两名玩家在同一台电脑上探索不同年份的游乐园，交换各自能看到的线索。故事共九章，支持切换到单人模式，由程序控制另一位角色。
 
-**[下载 Windows 试玩版](https://github.com/wangxiaoqi329423/last-carousel/releases/latest)**　·　[单人操作](单人试玩说明.md)　·　[双人操作](双人游玩说明.md)　·　[素材与权利说明](CREDITS.md)
+**[在线试玩 3D 序章](https://wangxiaoqi329423.github.io/last-carousel/)**　·　**[下载 Windows 完整九章](https://github.com/wangxiaoqi329423/last-carousel/releases/latest)**　·　[单人操作](单人试玩说明.md)　·　[双人操作](双人游玩说明.md)　·　[素材与权利说明](CREDITS.md)
+
+网页版用 Three.js 加载从 Unity 工程提取的两套园区模型，将前两章改编为单人互动序章。拖动画面环视木马，替两人选座，再切换时空给对方发送检票线索。支持鼠标和触屏，约两分钟可完成。自由探索、设施乘坐和本地双人请使用 Windows 版。
 
 ## 开始游玩
 
@@ -40,6 +42,8 @@
 | 如何回归测试 | [剧情流程](Assets/ParkCheck.cs) 覆盖章节恢复、错误选择、两人协作和结局，[跑步测试](Assets/ArtCheck.cs) 检查起停与跟拍 |
 
 ## 本地构建
+
+网页源码在 [docs](docs) 中。可在项目根目录执行 `python -m http.server 8080 --directory docs`，再用现代浏览器访问 `http://localhost:8080/`。以下为 Unity 桌面版的构建步骤。
 
 1. 克隆仓库，在 Unity Hub 添加仓库根目录。开发版本为 **Unity 2022.3.62f3c1**，安装 Windows Build Support。首轮导入会生成两套园区网格和角色动作缓存。
 2. 打开 `Assets/Starfall.unity`，按 Play。场景在运行时装配，在编辑器里看到的初始场景比较空。
