@@ -11,4 +11,3 @@
 - 园区木马及植被的底模来自 Mint，制作记录标注为 CC0。[鞍马](https://mint.gg/free-3d-models/saddled-riding-horse)、[白马](https://mint.gg/free-3d-models/white-horse)、[立马](https://mint.gg/free-3d-models/rearing-horse)、[松树](https://mint.gg/free-3d-models/pine-tree)、[橡树](https://mint.gg/free-3d-models/oak-tree)。
 - 园区材质来自 Poly Haven。[地砖](https://polyhaven.com/a/cobblestone_floor_001)、[锈蚀金属](https://polyhaven.com/a/rusty_metal_03)、[木板](https://polyhaven.com/a/brown_planks_03)、[资源许可](https://polyhaven.com/license)。
 - 游戏内出现的 QQ 是剧情中的模拟聊天界面。相关商标归其权利人所有，本项目与腾讯无关联。
-- 浏览器试玩版使用 Three.js r160，按其 [MIT 许可证](docs/vendor/LICENSE) 分发。该许可仅适用于 Three.js。
